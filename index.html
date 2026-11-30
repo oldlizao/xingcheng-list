@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1020">
 <title>出河芭女线下行程查询表</title>
 <style>
 :root{--blue:#4b7bec;--purple:#6c5ce7;--ink:#0f172a;--txt:#334155;--line:#e6ebf3}
@@ -203,97 +203,6 @@ a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)
 .act-badge{
   display:inline-block;font-size:12px;line-height:1.7;padding:0 7px;border-radius:5px;
   white-space:nowrap;font-weight:500;vertical-align:baseline;
-}
-
-/* ============ 手机 ============ */
-@media (max-width:760px){
-  body{padding:14px 10px 60px;font-size:14px}
-  .head h1{font-size:17px}
-  .head .sub{font-size:12px;padding:8px 11px}
-  .panel{padding:12px 12px 10px;border-radius:12px}
-  .filters{gap:8px}
-  .search-wrap{flex:1 1 100%;max-width:none}
-  .multi{flex:1 1 45%;max-width:none;min-width:0}
-  select{flex:1 1 30%;min-width:0}
-  .btn{flex:1 1 auto}
-  table,thead,tbody,tr,td{display:block}
-  thead{display:none}
-
-  /* 日期分组头：吸顶 + 加大 */
-  tr.group-head td{
-    position:sticky;top:0;z-index:5;background:#eaf1fb;border-radius:9px;
-    padding:10px 10px;border-bottom:1px solid #d9e4f5;
-  }
-  tr.group-head:hover td{background:#eaf1fb}
-  .gwrap{gap:8px}
-  .gd{font-size:15.5px;font-weight:700;color:#1e293b}
-  .gw{font-size:13px;color:#64748b}
-  .gc{font-size:13px}
-  .today-tag{font-size:11px;line-height:17px;padding:0 6px}
-
-  /* 活动卡片：信息分层，字号加大、颜色加深 */
-  tbody tr.row{
-    border:1px solid #dfe6f0;border-radius:12px;padding:12px 13px 11px;margin-bottom:9px;
-    background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04);
-  }
-  tbody tr.row:hover{background:#fff}
-  tbody tr.row td{border:none;padding:0;width:auto;font-size:14px}
-  .c-artist{min-width:0}
-  .c-artist .names{gap:7px;margin-bottom:8px}
-  .nm{font-size:14.5px;padding:4px 12px;border-radius:8px;font-weight:500}
-  .wb{font-size:16px;opacity:.55;padding:3px 4px}
-  td.c-remark .nm{font-size:14px;padding:1px 4px}
-  /* 城市 + 类型：一行，清晰可辨 */
-  .c-city,.c-act{display:inline-block;width:auto;font-size:13px;color:#475569;font-weight:500}
-  .c-city::before{content:" ";font-size:12px}
-  .c-city::after{content:"";margin:0}
-  .c-act{margin-left:8px}
-  .c-act .act-badge{font-size:12.5px;padding:2px 9px;line-height:1.5}
-  /* 备注：浅色底块，与上文明确分隔 */
-  .c-remark{
-    margin-top:8px;color:#334155;font-size:13.5px;line-height:1.65;
-    background:#f6f8fb;border-radius:8px;padding:7px 10px;
-  }
-  .c-remark:has(> .muted){background:none;padding:0;margin-top:0}
-
-  /* 7 天弹窗：手机改单列按天分组，信息与电脑端一致 */
-  .week-modal{padding:0}
-  .week-box{max-height:100vh;height:100%;max-width:none;border-radius:0;padding:14px 12px 20px}
-  .week-head{gap:8px}
-  .week-title{font-size:16px}
-  .week-title .range{font-size:12px}
-  .week-nav{width:100%;margin-left:0}
-  .week-nav button{height:38px;padding:0 10px;font-size:13.5px;border-radius:10px;flex:1 1 auto}
-  .week-cal{grid-template-columns:1fr;gap:11px}
-  .wday{min-height:0;overflow:visible;border-radius:12px}
-  .wday-head{position:sticky;top:0;z-index:6;padding:10px 12px;border-radius:12px}
-  .wday-head .wt{font-size:15px;font-weight:700}
-  .wday-head .d{font-size:13px}
-  .wday-head .wc{font-size:12.5px}
-  .wday-body{padding:9px 2px}
-  .witem{padding:10px 12px;background:#fff;border-color:#e2e8f0}
-  .witem .n{font-size:14px;gap:6px}
-  .witem .n .nm{font-size:14.5px;padding:3px 10px;font-weight:500}
-  .witem .n .act-badge{font-size:11.5px;padding:1px 7px}
-  .witem .p{font-size:13px;color:#475569;margin-top:5px}
-  .witem .r{
-    font-size:13px;color:#475569;-webkit-line-clamp:unset;display:block;overflow:visible;
-    margin-top:6px;padding-left:8px;
-  }
-  .witem .r .nm{font-size:14px;padding:0 2px}
-  .wday-empty{padding:16px 0;font-size:12.5px}
-}
-
-/* 回顶按钮（仅手机显示） */
-.backtop{display:none}
-@media (max-width:760px){
-  .backtop{
-    display:flex;position:fixed;right:14px;bottom:20px;width:44px;height:44px;
-    align-items:center;justify-content:center;border-radius:50%;border:none;
-    background:#fff;color:var(--blue);box-shadow:0 6px 18px rgba(15,23,42,.22);
-    font-size:19px;cursor:pointer;z-index:800;opacity:0;pointer-events:none;transition:.2s;
-  }
-  .backtop.show{opacity:1;pointer-events:auto}
 }
 
 /* 水印：压在弹窗之下，更淡更疏 */
@@ -864,17 +773,6 @@ $("#weekCur").addEventListener("click", () => { weekOffset = 0; renderWeek(); })
 $("#weekClose").addEventListener("click", closeWeek);
 weekModal.addEventListener("click", e => { if (e.target === weekModal) closeWeek(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && weekModal.classList.contains("show")) closeWeek(); });
-
-/* ---------- 手机回顶按钮 ---------- */
-const backtop = document.createElement("button");
-backtop.className = "backtop";
-backtop.textContent = "↑";
-backtop.title = "回到顶部";
-document.body.appendChild(backtop);
-backtop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-window.addEventListener("scroll", () => {
-  backtop.classList.toggle("show", window.scrollY > 500);
-}, { passive: true });
 
 /* ---------- 初始化 ---------- */
 areaSelect.innerHTML = '<option value="">全部地区</option>' + Object.keys(areaMap).map(a => '<option value="' + a + '">' + a + "</option>").join("");

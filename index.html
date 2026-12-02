@@ -280,7 +280,7 @@ a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)
    类型 / 城市 / 月份等筛选选项全部自动从数据生成，不用手动维护
    link 字段可选，填了才可点击跳转；格式必须 http(s):// 开头
    ===================================================================== */
-const LAST_UPDATED = "2026-12-01 10:30";
+const LAST_UPDATED = "2026-12-01 14:30";
 
 const eventList = [
   {date:"2026-12-02", artist:"黄黎蓉", city:"嘉兴", activity:"演出", remark:"禾声共鸣拼盘演出"},
@@ -288,6 +288,7 @@ const eventList = [
   {date:"2026-12-04", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
   {date:"2026-12-05", artist:"王思文", city:"北京", activity:"地偶", remark:"今日晴"}, 
   {date:"2026-12-05", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink"},
+  {date:"2026-12-05", artist:"王露皎", city:"成都", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-05", artist:"蒋芸", city:"广州", activity:"一日店长", remark:"unvesno 白鹅潭万象城"},
   {date:"2026-12-05", artist:"刘力菲", city:"杭州", activity:"演出", remark:"飞吧 收官 嘉宾：韩家乐 陈楠茜"},
   {date:"2026-12-05", artist:"刘倩倩 沈小爱", city:"上海", activity:"生日会", remark:"happy date day 嘉宾：颜沁 农燕萍 张昕 段艺璇 马玉灵 彭嘉敏 孙千予 田姝丽 赵天杨"},
@@ -296,11 +297,11 @@ const eventList = [
   {date:"2026-12-05", artist:"张润", city:"广州", activity:"见面会/演出", remark:"RUN 嘉宾：曾佳"},
   {date:"2026-12-05", artist:"陈珂 郑丹妮", city:"广州", activity:"其他", remark:"极光岛店庆"},
   {date:"2026-12-05", artist:"张嘉予", city:"合肥", activity:"地偶", remark:"/"},
-  {date:"2026-12-06", artist:"赵嘉敏", city:"北京", activity:"其他", remark:"关注流国风盛典"},
-  {date:"2026-12-06", artist:"许佳琪", city:"北京", activity:"其他", remark:"盛典"},
+  {date:"2026-12-06", artist:"赵嘉敏 许佳琪", city:"北京", activity:"其他", remark:"关注流国风盛典"},
   {date:"2026-12-06", artist:"沈小爱 刘倩倩", city:"上海", activity:"见面会", remark:"/"},
   {date:"2026-12-06", artist:"张韵雯 孙歆文", city:"上海", activity:"地偶", remark:"蚊闻社"},
   {date:"2026-12-06", artist:"王允宸", city:"南京", activity:"见面会", remark:"戒断反应"},
+  {date:"2026-12-06", artist:"王露皎", city:"成都", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-06", artist:"黄黎蓉", city:"杭州", activity:"地偶", remark:"飞行"},
   {date:"2026-12-06", artist:"刘力菲", city:"杭州", activity:"见面会", remark:"/"},
   {date:"2026-12-06", artist:"曾艾佳", city:"杭州", activity:"演出", remark:"失序尘编 嘉宾：颜沁 苏杉杉 徐紫茵"},
@@ -329,6 +330,7 @@ const eventList = [
   {date:"2026-12-26", artist:"刘力菲 韩家乐", city:"中国台湾", activity:"演出/见面会", remark:"雪落之前 嘉宾：梁娇 梁乔"},
   {date:"2026-12-26", artist:"陈珂", city:"杭州", activity:"演出", remark:"up！上升收官"},
   {date:"2026-12-26", artist:"许杨玉琢 刘姝贤", city:"杭州", activity:"演出", remark:"圣诞拼盘"},
+  {date:"2026-12-26", artist:"黄黎蓉", city:"黄石", activity:"演出", remark:"双面天使live"},
   {date:"2026-12-26", artist:"王允宸", city:"苏州", activity:"音乐剧", remark:"四大美女"},
   {date:"2026-12-26", artist:"唐莉佳", city:"广州", activity:"路演", remark:"圣诞路演"},
   {date:"2026-12-26", artist:"易嘉爱", city:"广州", activity:"演出", remark:"/"},

@@ -280,7 +280,7 @@ a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)
    类型 / 城市 / 月份等筛选选项全部自动从数据生成，不用手动维护
    link 字段可选，填了才可点击跳转；格式必须 http(s):// 开头
    ===================================================================== */
-const LAST_UPDATED = "2026-12-14 15:32";
+const LAST_UPDATED = "2026-12-14 22:32";
 
 const eventList = [
   {date:"2026-12-02", artist:"黄黎蓉", city:"嘉兴", activity:"演出", remark:"禾声共鸣拼盘演出"},
@@ -343,9 +343,10 @@ const eventList = [
   {date:"2026-12-19", artist:"洪静雯", city:"广州", activity:"演出/见面会", remark:"果实开幕 果实序曲"},
   {date:"2026-12-19", artist:"林芝", city:"广州", activity:"生日会", remark:"织梦 嘉宾：卢静 龙亦瑞 罗寒月 唐莉佳 符冰冰 梁乔 梁娇 徐楚雯 叶舒淇 谢菲菲"},
   {date:"2026-12-19", artist:"唐莉佳", city:"广州", activity:"见面会", remark:"/"},
+  {date:"2026-12-19", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
   {date:"2026-12-19", artist:"许佳琪 段艺璇 戴萌 王允宸 沈梦瑶 陈珂 张昕 刘力菲", city:"北京", activity:"其他", remark:"搜狐时尚盛典"},
   {date:"2026-12-19", artist:"钟洁玟", city:"北京", activity:"地偶", remark:"tenki"},
-  {date:"2026-12-19", artist:"王思文", city:"北京", activity:"地偶", remark:"今日晴"},
+  {date:"2026-12-19", artist:"王思文 刘卓尔", city:"北京", activity:"地偶", remark:"今日晴"},
   {date:"2026-12-19", artist:"张韵雯", city:"宁波", activity:"地偶", remark:"小猫队cats"},
   {date:"2026-12-20", artist:"洪静雯", city:"广州", activity:"演出/见面会", remark:"嘉宾：果实开幕 果实序曲 罗寒月 刘力菲"},
   {date:"2026-12-20", artist:"梁乔 梁娇", city:"广州", activity:"其他", remark:"圣诞party"},
@@ -354,10 +355,11 @@ const eventList = [
   {date:"2026-12-20", artist:"郝婧怡", city:"上海", activity:"演出/见面会", remark:"婧请期待 嘉宾：许杨玉琢 刘倩倩 高雪逸 农燕萍"},
   {date:"2026-12-20", artist:"王露皎", city:"上海", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-20", artist:"李艺彤", city:"上海", activity:"见面会", remark:"/"},
+  {date:"2026-12-20", artist:"李歆乐", city:"上海", activity:"地偶", remark:"星巡"},
   {date:"2026-12-20", artist:"黄黎蓉", city:"无锡", activity:"地偶", remark:"飞行"},
   {date:"2026-12-20", artist:"郑丹妮", city:"郑州", activity:"其他", remark:"闪耀女瓦表演赛"},
   {date:"2026-12-20", artist:"钟洁玟", city:"北京", activity:"地偶", remark:"tenki"},
-  {date:"2026-12-20", artist:"王思文", city:"北京", activity:"地偶", remark:"今日晴"},
+  {date:"2026-12-20", artist:"王思文 刘卓尔", city:"北京", activity:"地偶", remark:"今日晴"},
   {date:"2026-12-25", artist:"王露皎", city:"北京", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-25", artist:"陈珂", city:"杭州", activity:"见面会", remark:"/"},
   {date:"2026-12-25", artist:"段艺璇", city:"上海", activity:"演出", remark:"破界玩在一起 冬日音乐会 拼盘"},
@@ -371,8 +373,7 @@ const eventList = [
   {date:"2026-12-26", artist:"钟洁玟", city:"长春", activity:"地偶", remark:"tenki"},
   {date:"2026-12-26", artist:"唐莉佳", city:"广州", activity:"路演", remark:"圣诞路演"},
   {date:"2026-12-26", artist:"易嘉爱", city:"广州", activity:"演出", remark:"/"},
-  {date:"2026-12-26", artist:"赵天杨", city:"上海", activity:"生日会", remark:"嘉宾：田姝丽 沈小爱"},
-  {date:"2026-12-26", artist:"赵天杨", city:"上海", activity:"生日会", remark:"嘉宾：田姝丽 沈小爱"},
+  {date:"2026-12-26", artist:"赵天杨", city:"上海", activity:"生日会", remark:"嘉宾：刘洁 马玉灵 农燕萍 彭嘉敏 沈小爱 邵雪聪 田姝丽"},
   {date:"2026-12-26", artist:"刘增艳", city:"上海", activity:"嘉宾", remark:"怪人安 嘉宾"},
   {date:"2026-12-27", artist:"唐莉佳", city:"广州", activity:"见面会", remark:"/"},
   {date:"2026-12-27", artist:"张韵雯 孙歆文", city:"上海", activity:"地偶", remark:"蚊闻社"},

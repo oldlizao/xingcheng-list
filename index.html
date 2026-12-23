@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1020">
-<title>出河芭女线下行程查询表</title>
+<title>出河芭女线下行程查询表 · 图文版</title>
 <style>
 :root{--blue:#4b7bec;--purple:#6c5ce7;--ink:#0f172a;--txt:#334155;--line:#e6ebf3}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -83,6 +83,14 @@ select:focus{border-color:var(--blue)}
 }
 .btn.primary:hover{filter:brightness(1.06)}
 
+/* 视图切换 */
+.view-switch{display:flex;margin-left:auto;background:#f1f4f9;border-radius:9px;padding:3px;gap:2px}
+.view-switch button{
+  height:28px;padding:0 11px;border:none;border-radius:7px;background:transparent;
+  color:#7c8798;font-size:12.5px;font-family:inherit;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+.view-switch button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 4px rgba(15,23,42,.1)}
+
 /* 已生效的条件 */
 .chips{display:none;flex-wrap:wrap;gap:6px;margin-top:11px;align-items:center}
 .chips.show{display:flex}
@@ -98,6 +106,80 @@ select:focus{border-color:var(--blue)}
 .count b{color:#3b4657;font-weight:600}
 .count a{color:var(--blue);text-decoration:none;border-bottom:1px dashed #b9cffb;cursor:pointer}
 .count a:hover{color:#2f6fd0}
+
+/* ============ 图文卡片视图 ============ */
+.day-bar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;
+  padding:9px 12px;margin:16px 0 11px;background:#eef3fb;border:1px solid #dde6f4;
+  border-radius:9px;cursor:pointer;user-select:none;
+}
+.day-bar:hover{background:#e7eefb}
+.day-bar .caret{font-size:9px;color:#a9b6c7;transition:transform .15s;display:inline-block}
+.day-bar.collapsed .caret{transform:rotate(-90deg)}
+.day-bar .gd{font-weight:600;color:#22304a;font-size:14px}
+.day-bar .gd.today{color:var(--blue)}
+.day-bar .gw{font-size:12px;color:#8b97a8}
+.day-bar .today-tag{font-size:10px;color:#fff;background:var(--blue);border-radius:4px;padding:0 5px;line-height:15px}
+.day-bar .gc{margin-left:auto;font-size:12px;color:#93a0b3}
+.day-bar .hint{font-size:11px;color:#aeb8c7}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.day-bar.collapsed + .cards{display:none}
+.card{
+  background:#fff;border:1px solid #e9eef6;border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 3px rgba(15,23,42,.05);display:flex;flex-direction:column;transition:.18s;cursor:pointer;
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.11);border-color:#d6e3fa}
+.card-cover{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eef2f8}
+.card-cover.has-img{cursor:default}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .25s}
+.card:hover .cover-img{transform:scale(1.03)}
+.cover-ph{
+  position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;text-align:center;padding:14px;color:#fff;
+}
+.cover-ph::before{
+  content:"";position:absolute;inset:0;opacity:.25;
+  background-image:radial-gradient(circle at 22% 18%,#fff 0 1px,transparent 1.5px),
+                   radial-gradient(circle at 78% 32%,#fff 0 1px,transparent 1.5px),
+                   radial-gradient(circle at 46% 76%,#fff 0 1px,transparent 1.5px);
+  background-size:74px 74px;
+}
+.cover-ph .ph-day{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1;position:relative;opacity:.95}
+.cover-ph .ph-act{font-size:12px;letter-spacing:2px;position:relative;opacity:.85;margin-top:2px}
+.cover-ph .ph-city{font-size:11px;position:relative;opacity:.7;margin-top:8px;letter-spacing:1px}
+.cover-tag{
+  position:absolute;top:9px;left:9px;z-index:3;font-size:11px;font-weight:600;
+  color:#fff;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);
+  padding:2px 8px;border-radius:6px;letter-spacing:.3px;
+}
+.card-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-names{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.card-body .nm{
+  border:1px solid transparent;background:#f2f5fa;color:#243043;font-size:13px;font-weight:600;
+  padding:1px 6px;border-radius:5px;cursor:pointer;font-family:inherit;line-height:1.55;transition:.13s;
+}
+.card-body .nm:hover{background:#e6efff;color:#2f6fd0;border-color:#cfe1ff}
+.card-body .nm.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-city{font-size:12px;color:#64748b}
+.card-city::before{content:"📍 ";font-size:11px}
+.card-act{font-size:11.5px;line-height:1.6;padding:0 6px;border-radius:5px;white-space:nowrap}
+.card-remark{
+  font-size:12px;color:#6b7688;line-height:1.6;word-break:break-word;
+  background:#f8fafc;border-radius:7px;padding:6px 8px;
+}
+.card-remark .nm{background:transparent;color:#4b7bec;padding:0 1px;border:none;font-size:inherit;font-weight:400}
+.card-remark .nm:hover{background:#e6efff}
+.card-remark .nm.on{background:var(--blue);color:#fff}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:2px}
+.card-foot .wb{font-size:11.5px;color:#8b97a8;text-decoration:none}
+.card-foot .wb:hover{color:var(--blue)}
+.card-img-tip{font-size:11px;color:#b3bdcc;margin-left:auto}
+.cover-fallback{
+  position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:12px;opacity:.8;
+}
 
 /* ============ 表格 ============ */
 table{width:100%;border-collapse:collapse}
@@ -133,7 +215,6 @@ tr.group-head.collapsed .caret{transform:rotate(-90deg)}
 }
 .nm:hover{background:#e6efff;color:#2f6fd0;border-color:#cfe1ff}
 .nm.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-/* 备注里的名字：更轻的样式 */
 td.c-remark .nm{background:transparent;color:#4b7bec;padding:0 2px}
 td.c-remark .nm:hover{background:#e6efff;border-color:#cfe1ff}
 td.c-remark .nm.on{background:var(--blue);color:#fff}
@@ -150,65 +231,7 @@ mark{background:#fff2a8;color:inherit;border-radius:2px;padding:0 1px}
 .empty b{color:#5b7fc7;font-weight:500;cursor:pointer}
 .foot{margin-top:14px;text-align:right;color:#98a2b3;font-size:12.5px}
 
-/* ============ 一周活动弹窗 ============ */
-.week-modal{
-  display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);
-  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-  z-index:1000;align-items:center;justify-content:center;padding:20px;
-}
-.week-modal.show{display:flex}
-.week-box{
-  background:#f7f9fd;border-radius:16px;width:100%;max-width:1080px;max-height:88vh;
-  overflow:auto;padding:18px 18px 20px;box-shadow:0 24px 60px rgba(15,23,42,.3);
-}
-.week-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.week-title{font-size:17px;font-weight:600;color:var(--ink)}
-.week-title .range{font-size:12.5px;color:#8b97a8;font-weight:400;margin-left:6px}
-.week-nav{margin-left:auto;display:flex;gap:6px;align-items:center}
-.week-nav button{
-  height:30px;padding:0 12px;font-size:12.5px;border:1px solid #dde3ec;background:#fff;
-  border-radius:8px;cursor:pointer;color:#5b6678;font-family:inherit;transition:.13s;
-}
-.week-nav button:hover{border-color:var(--blue);color:var(--blue)}
-.week-nav button.cur{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
-.week-nav .close{background:#eef1f6;border-color:transparent;color:#4b5665;margin-left:4px}
-.week-nav .close:hover{background:#e2e7ef;color:#334155}
-.week-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.wday{
-  background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
-  display:flex;flex-direction:column;min-height:86px;
-}
-.wday.today{border-color:#b9cffb;box-shadow:0 0 0 2px rgba(75,123,236,.12)}
-.wday-head{padding:7px 9px;background:#f3f6fb;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.wday-head .wt{font-size:12.5px;font-weight:600;color:#3b4657}
-.wday-head .d{font-size:11px;color:#8b97a8}
-.wday-head .wc{margin-left:auto;font-size:11px;color:#93a0b3}
-.wday.today .wday-head{background:linear-gradient(135deg,var(--blue),var(--purple))}
-.wday.today .wt{color:#fff}
-.wday.today .d{color:rgba(255,255,255,.85)}
-.wday.today .wc{color:rgba(255,255,255,.85)}
-.wday-body{padding:6px;display:flex;flex-direction:column;gap:5px;flex:1}
-.wday-empty{
-  flex:1;display:flex;align-items:center;justify-content:center;color:#c3cad6;
-  font-size:11.5px;padding:12px 0;
-}
-.witem{display:block;padding:7px 9px;border-radius:8px;background:#f8fafd;border:1px solid #eef2f8;text-decoration:none;color:inherit}
-a.witem{transition:.13s}
-a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)}
-.witem .n{font-size:12px;color:#243043;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.witem .n .nm{font-size:12px;padding:0 5px}
-.witem .n .act-badge{font-size:10.5px;padding:0 5px}
-.witem .p{font-size:11.5px;color:#5b6678;margin-top:3px}
-.witem .p::before{content:" ";font-size:10px}
-.witem .r{
-  font-size:11.5px;color:#6b7688;margin-top:4px;line-height:1.55;word-break:break-word;
-  border-left:2px solid #dbe4f0;padding-left:7px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
-.witem .r .nm{background:transparent;color:#4b7bec;padding:0 1px;font-size:inherit}
-.witem .r .nm:hover{background:#e6efff}
-
-/* 活动类型彩色标签（主列表 + 弹窗通用，颜色由 JS 按类型注入） */
+/* 活动类型彩色标签（主列表 + 详情弹窗 + 卡片通用，颜色由 JS 按类型注入） */
 .act-badge{
   display:inline-block;font-size:12px;line-height:1.7;padding:0 7px;border-radius:5px;
   white-space:nowrap;font-weight:500;vertical-align:baseline;
@@ -247,39 +270,15 @@ a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)
       <select id="areaSelect"></select>
       <select id="monthSelect"></select>
       <button class="btn ghost" id="resetBtn">重置</button>
-      <button class="btn primary" id="weekBtn">一周活动</button>
+      <div class="view-switch" id="viewSwitch">
+        <button data-view="cards">🖼 图文卡片</button>
+        <button data-view="table">📋 表格</button>
+      </div>
     </div>
     <div class="chips" id="chips"></div>
     <div class="count" id="countTip"></div>
-    <div id="listBox">
-      <table>
-        <thead>
-          <tr>
-            <th>艺人</th>
-            <th>城市</th>
-            <th>活动类型</th>
-            <th>备注</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
+    <div id="listBox"></div>
     <div class="foot" id="updatedEl"></div>
-  </div>
-</div>
-
-<div class="week-modal" id="weekModal">
-  <div class="week-box">
-    <div class="week-head">
-      <div class="week-title">一周活动<span class="range" id="weekRange"></span></div>
-      <div class="week-nav">
-        <button id="weekPrev">‹ 上周</button>
-        <button id="weekCur">本周</button>
-        <button id="weekNext">下周 ›</button>
-        <button class="close" id="weekClose">关闭</button>
-      </div>
-    </div>
-    <div class="week-cal" id="weekRenderBox"></div>
   </div>
 </div>
 
@@ -287,9 +286,17 @@ a.witem:hover{background:#f0f6ff;border-color:#cfe1ff;transform:translateY(-1px)
 
 <script>
 /* =====================================================================
-   ★ 只改这一区：行程数据 + 最后更新时间
+   ★ 只改这一区：行程数据 + 最后更新时间 + 取消警示
    类型 / 城市 / 月份等筛选选项全部自动从数据生成，不用手动维护
    link 字段可选，填了才可点击跳转；格式必须 http(s):// 开头
+   ---------------------------------------------------------------------
+   ★ 给活动加图片：在对应那一行末尾加 img 字段即可，例如
+     {date:"2026-12-26", artist:"陈珂", city:"杭州", activity:"演出",
+      remark:"up！上升收官", img:"images/1226-chenke.jpg"},
+   或填网络图片地址：img:"https://example.com/poster.jpg"
+   建议：竖版海报 3:4 或 4:5，宽度 >= 600px，jpg / webp
+   本机图片放在与本 HTML 同级的 images 文件夹里，发布时整包一起上传
+   没填 img 的活动会自动显示配色海报占位，不影响使用
    ===================================================================== */
 const LAST_UPDATED = "2026-12-22 20:00";
 
@@ -301,7 +308,7 @@ const eventList = [
   {date:"2026-12-02", artist:"黄黎蓉", city:"嘉兴", activity:"演出", remark:"禾声共鸣拼盘演出"},
   {date:"2026-12-02", artist:"陈珂", city:"广州", activity:"其他", remark:"极光岛店庆"},
   {date:"2026-12-04", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
-  {date:"2026-12-05", artist:"王思文", city:"北京", activity:"地偶", remark:"今日晴"}, 
+  {date:"2026-12-05", artist:"王思文", city:"北京", activity:"地偶", remark:"今日晴"},
   {date:"2026-12-05", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink"},
   {date:"2026-12-05", artist:"王露皎", city:"成都", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-05", artist:"钟洁玟", city:"成都", activity:"地偶", remark:"tenki"},
@@ -386,95 +393,97 @@ const eventList = [
   {date:"2026-12-21", artist:"王允宸", city:"上海", activity:"其他", remark:"中央广播电视总台 人宠友好宠物春晚 上海欢乐谷 嘉宾:C宝"},
   {date:"2026-12-22", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
   {date:"2026-12-25", artist:"王露皎", city:"北京", activity:"地偶", remark:"idolzoo"},
-  {date:"2026-12-25", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink"},
-  {date:"2026-12-25", artist:"陈珂", city:"杭州", activity:"见面会", remark:"杭州来福士广场"},
+  {date:"2026-12-25", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink", img:"images/20261225-zhangzhijie.jpg"},
+  {date:"2026-12-25", artist:"陈珂", city:"杭州", activity:"见面会", remark:"杭州来福士广场", img:"images/20261225-chenke.jpg"},
   {date:"2026-12-25", artist:"钟洁玟", city:"长春", activity:"地偶", remark:"tenki"},
-  {date:"2026-12-25", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary"},
-  {date:"2026-12-25", artist:"罗寒月", city:"广州", activity:"演出/见面会", remark:"🎄merry christmas🎁"},
+  {date:"2026-12-25", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary", img:"images/20261225-wangquediewu.jpg"},
+  {date:"2026-12-25", artist:"罗寒月", city:"广州", activity:"演出/见面会", remark:"🎄merry christmas🎁", img:"images/20261225-luohanyue.jpg"},
   {date:"2026-12-26", artist:"王露皎", city:"北京", activity:"地偶", remark:"idolzoo"},
   {date:"2026-12-26", artist:"王思文 刘卓尔", city:"北京", activity:"地偶", remark:"今日晴"},
-  {date:"2026-12-26", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink"},
-  {date:"2026-12-26", artist:"刘力菲 韩家乐", city:"中国台湾", activity:"演出/见面会", remark:"雪落之前 嘉宾：梁娇 梁乔"},
-  {date:"2026-12-26", artist:"陈珂", city:"杭州", activity:"演出", remark:"up！上升收官 嘉宾：Abby 陈楠茜 苏杉杉 林芝 郑丹妮"},
-  {date:"2026-12-26", artist:"黄黎蓉", city:"黄石", activity:"演出", remark:"双面天使live"},
-  {date:"2026-12-26", artist:"王允宸", city:"苏州", activity:"音乐剧", remark:"四大美女"},
-  {date:"2026-12-26", artist:"钟洁玟", city:"长春", activity:"地偶", remark:"tenki"},
-  {date:"2026-12-26", artist:"唐莉佳", city:"广州", activity:"路演", remark:"第三封冬日情书 18:45 1906科技园扬韬广场南广场"},
-  {date:"2026-12-26", artist:"易嘉爱", city:"广州", activity:"演出/见面会", remark:"Winter Afternoon Tea Concert🎄"},
+  {date:"2026-12-26", artist:"张智杰", city:"北京", activity:"地偶", remark:"realink", img:"images/20261226-zhangzhijie.jpg"},
+  {date:"2026-12-26", artist:"刘力菲 韩家乐", city:"中国台湾", activity:"演出/见面会", remark:"雪落之前 嘉宾：梁娇 梁乔", img:"images/20261226-liulifeihanjiale.jpg"},
+  {date:"2026-12-26", artist:"陈珂", city:"杭州", activity:"演出", remark:"up！上升收官 嘉宾：Abby 陈楠茜 苏杉杉 林芝 郑丹妮", img:"images/20261226-chenke.jpg"},
+  {date:"2026-12-26", artist:"黄黎蓉", city:"黄石", activity:"演出", remark:"双面天使live", img:"images/20261226-huanglirong.jpg"},
+  {date:"2026-12-26", artist:"王允宸", city:"苏州", activity:"音乐剧", remark:"四大美女", img:"images/20261226-wangyunchen.jpg"},
+  {date:"2026-12-26", artist:"钟洁玟", city:"长春", activity:"地偶", remark:"tenki", img:"images/20261226-zhongjiewen.jpg"},
+  {date:"2026-12-26", artist:"唐莉佳", city:"广州", activity:"路演", remark:"第三封冬日情书 18:45 1906科技园扬韬广场南广场", img:"images/20261226-tanglijia.jpg"},
+  {date:"2026-12-26", artist:"易嘉爱", city:"广州", activity:"演出/见面会", remark:"Winter Afternoon Tea Concert🎄", img:"images/20261226-yijiaai.jpg"},
   {date:"2026-12-26", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
-  {date:"2026-12-26", artist:"段艺璇", city:"上海", activity:"路演", remark:"协信星光广场 19:30"},
-  {date:"2026-12-26", artist:"赵天杨", city:"上海", activity:"生日会", remark:"嘉宾：刘洁 马玉灵 农燕萍 彭嘉敏 沈小爱 邵雪聪 田姝丽"},
-  {date:"2026-12-26", artist:"刘增艳", city:"上海", activity:"嘉宾", remark:"怪人安 嘉宾"},
+  {date:"2026-12-26", artist:"段艺璇", city:"上海", activity:"路演", remark:"协信星光广场 19:30", img:"images/20261226-duanyixuan.jpg"},
+  {date:"2026-12-26", artist:"赵天杨", city:"上海", activity:"生日会", remark:"嘉宾：刘洁 马玉灵 农燕萍 彭嘉敏 沈小爱 邵雪聪 田姝丽", img:"images/20261226-zhaotianyang.jpg"},
+  {date:"2026-12-26", artist:"刘增艳", city:"上海", activity:"嘉宾", remark:"怪人安 嘉宾", img:"images/20261226-liuzengyan.jpg"},
   {date:"2026-12-26", artist:"曾佳", city:"上海", activity:"漫展", remark:"CP33"},
-  {date:"2026-12-26", artist:"沈梦瑶", city:"深圳", activity:"音乐节", remark:"WTCC-PX网球音乐嘉年华"},
   {date:"2026-12-26", artist:"李伊虹", city:"成都", activity:"地偶", remark:"kirari嘉宾"},
-  {date:"2026-12-26", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary"},
+  {date:"2026-12-26", artist:"沈梦瑶", city:"深圳", activity:"音乐节", remark:"WTCC-PX网球音乐嘉年华", img:"images/20261226-shenmengyao.jpg"},
+  {date:"2026-12-26", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary", img:"images/20261226-wangquediewu.jpg"},
   {date:"2026-12-27", artist:"王思文 刘卓尔", city:"北京", activity:"地偶", remark:"今日晴"},
-  {date:"2026-12-27", artist:"唐莉佳", city:"广州", activity:"见面会", remark:"天河合生汇西门外小舞台（麦当劳旁）"},
+  {date:"2026-12-27", artist:"唐莉佳", city:"广州", activity:"见面会", remark:"天河合生汇西门外小舞台（麦当劳旁）", img:"images/20261227-tanglijia.jpg"},
   {date:"2026-12-27", artist:"顼凘炀", city:"广州", activity:"地偶", remark:"kawaiium"},
   {date:"2026-12-27", artist:"张韵雯 孙歆文", city:"上海", activity:"地偶", remark:"蚊闻社"},
-  {date:"2026-12-27", artist:"马玉灵", city:"上海", activity:"见面会", remark:"时时见面，时时想灵"},
+  {date:"2026-12-27", artist:"马玉灵", city:"上海", activity:"见面会", remark:"时时见面，时时想灵", img:"images/20261227-mayuling.jpg"},
   {date:"2026-12-27", artist:"曾佳", city:"上海", activity:"漫展", remark:"CP33"},
   {date:"2026-12-27", artist:"王允宸", city:"苏州", activity:"见面会", remark:"苏州万豪酒店"},
-  {date:"2026-12-27", artist:"陈珂", city:"杭州", activity:"见面会", remark:"1V1 杭州来福士广场"},
-  {date:"2026-12-27", artist:"刘姝贤", city:"杭州", activity:"见面会", remark:"/"},
-  {date:"2026-12-27", artist:"黄黎蓉", city:"长沙", activity:"地偶", remark:"银河Fes 09"},
-  {date:"2026-12-27", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary"},
-  {date:"2026-12-31", artist:"周诗雨", city:"苏州", activity:"演出", remark:"跨年blossom 嘉宾：刘闲 苏杉杉"},
-  {date:"2026-12-31", artist:"王奕", city:"上海", activity:"见面会", remark:"ONEONE'S HOME 荟立方space(虹口店)"},
-  {date:"2026-12-31", artist:"蒋芸", city:"上海", activity:"见面会", remark:"无恙"},
-  {date:"2026-12-31", artist:"李艺彤", city:"上海", activity:"其他", remark:"东方风云榜唱谈会"},
-  {date:"2026-12-31", artist:"刘增艳", city:"上海", activity:"演出/见面会", remark:"跨年minlive 见面会"},
-  {date:"2026-12-31", artist:"戴萌", city:"无锡", activity:"演出", remark:"无锡拈花湾景区跨年晚会"},
+  {date:"2026-12-27", artist:"陈珂", city:"杭州", activity:"见面会", remark:"1V1 杭州来福士广场", img:"images/20261225-chenke.jpg"},
+  {date:"2026-12-27", artist:"刘姝贤", city:"杭州", activity:"见面会", remark:"/", img:"images/20261227-liushuxian.jpg"},
+  {date:"2026-12-27", artist:"黄黎蓉", city:"长沙", activity:"地偶", remark:"银河Fes 09", img:"images/20261227-huanglirong.jpg"},
+  {date:"2026-12-27", artist:"王阙蝶舞", city:"武汉", activity:"地偶", remark:"Pri-Mary", img:"images/20261227-wangquediewu.jpg"},
+  {date:"2026-12-31", artist:"周诗雨", city:"苏州", activity:"演出", remark:"跨年blossom 嘉宾：刘闲 苏杉杉", img:"images/20261231-zhoushiyu.jpg"},
+  {date:"2026-12-31", artist:"王奕", city:"上海", activity:"见面会", remark:"ONEONE'S HOME 荟立方space(虹口店)", img:"images/20261231-wangyi.jpg"},
+  {date:"2026-12-31", artist:"蒋芸", city:"上海", activity:"见面会", remark:"无恙", img:"images/20261231-jiangyun.jpg"},
+  {date:"2026-12-31", artist:"李艺彤", city:"上海", activity:"其他", remark:"东方风云榜唱谈会", img:"images/20261231-liyitong.jpg"},
+  {date:"2026-12-31", artist:"刘增艳", city:"上海", activity:"演出/见面会", remark:"跨年minlive 见面会", img:"images/20261231-liuzengyan.jpg"},
+  {date:"2026-12-31", artist:"戴萌", city:"无锡", activity:"演出", remark:"无锡拈花湾景区跨年晚会", img:"images/20261231-daimeng.jpg"},
   {date:"2026-12-31", artist:"梁乔 梁娇", city:"广州", activity:"演出", remark:"跨年"},
-  {date:"2026-12-31", artist:"卢静 王思予", city:"广州", activity:"其他", remark:"跨年露营 萤火之森广州塔店"},
+  {date:"2026-12-31", artist:"卢静 王思予", city:"广州", activity:"其他", remark:"跨年露营 萤火之森广州塔店", img:"images/20261231-lujingwangsiyu.jpg"},
   {date:"2026-12-31", artist:"陈珂", city:"广州", activity:"其他", remark:"跨年"},
   {date:"2026-12-31", artist:"罗可嘉 梁婉琳", city:"广州", activity:"地偶", remark:"限时幻想"},
   {date:"2026-12-31", artist:"黄黎蓉", city:"广州", activity:"地偶", remark:"飞行"},
-  {date:"2026-12-31", artist:"吴羽霏 杨若惜 罗海琳 符冰冰", city:"广州", activity:"演出/见面会", remark:"花见心岁 2026跨年演出"},
-  {date:"2027-01-01", artist:"周诗雨", city:"苏州", activity:"见面会", remark:"blossom tomato番茄音乐会客厅"},
-  {date:"2027-01-01", artist:"段艺璇", city:"上海", activity:"演出", remark:"我们在明天再见一面 嘉宾：高雪逸 蒋芸 刘倩倩 农燕萍 沈小爱 马玉灵 许杨玉琢 赵天杨"},
-  {date:"2027-01-01", artist:"苏杉杉", city:"上海", activity:"见面会", remark:"虹桥龙湖天街A馆3楼"},
+  {date:"2026-12-31", artist:"吴羽霏 杨若惜 罗海琳 符冰冰", city:"广州", activity:"演出/见面会", remark:"花见心岁 2026跨年演出", img:"images/20261231-wuyufei.jpg"},
+  {date:"2027-01-01", artist:"周诗雨", city:"苏州", activity:"见面会", remark:"blossom tomato番茄音乐会客厅", img:"images/20270101-zhoushiyu.jpg"},
+  {date:"2027-01-01", artist:"段艺璇", city:"上海", activity:"演出", remark:"我们在明天再见一面 嘉宾：高雪逸 蒋芸 刘倩倩 农燕萍 沈小爱 马玉灵 许杨玉琢 赵天杨", img:"images/20270101-duanyixuan.jpg"},
+  {date:"2027-01-01", artist:"苏杉杉", city:"上海", activity:"见面会", remark:"虹桥龙湖天街A馆3楼", img:"images/20270101-sushanshan.jpg"},
   {date:"2027-01-01", artist:"唐莉佳 卢静", city:"广州", activity:"路演", remark:"1906科技园扬韬广场路演 结束后有合影"},
   {date:"2027-01-01", artist:"陈珂", city:"广州", activity:"其他", remark:"跨年"},
-  {date:"2027-01-01", artist:"刘力菲", city:"深圳", activity:"嘉宾", remark:"熊猫堂新年演唱会"},
-  {date:"2027-01-02", artist:"周诗雨", city:"苏州", activity:"见面会", remark:"blossom tomato番茄音乐会客厅"},
-  {date:"2027-01-02", artist:"段艺璇", city:"上海", activity:"见面会/其他", remark:"见面会 晚上afterparty"},
-  {date:"2027-01-02", artist:"张昕", city:"杭州", activity:"演出", remark:"嘉宾：陈倩楠 韩家乐 姜杉 刘倩倩 刘增艳 农燕萍 王奕 颜沁 张笑盈 赵天杨"},
+  {date:"2027-01-01", artist:"刘力菲", city:"深圳", activity:"嘉宾", remark:"熊猫堂新年演唱会", img:"images/20270101-liulifei.jpg"},
+  {date:"2027-01-02", artist:"周诗雨", city:"苏州", activity:"见面会", remark:"blossom tomato番茄音乐会客厅", img:"images/20270102-zhoushiyu.jpg"},
+  {date:"2027-01-02", artist:"段艺璇", city:"上海", activity:"见面会/其他", remark:"见面会 晚上afterparty", img:"images/20270102-duanyixuan.jpg"},
+  {date:"2027-01-02", artist:"张昕", city:"杭州", activity:"演出", remark:"嘉宾：陈倩楠 韩家乐 姜杉 刘倩倩 刘增艳 农燕萍 王奕 颜沁 张笑盈 赵天杨", img:"images/20270102-zhangxin.jpg"},
   {date:"2027-01-02", artist:"陈珂", city:"广州", activity:"其他", remark:"跨年"},
   {date:"2027-01-02", artist:"唐莉佳 卢静", city:"广州", activity:"见面会", remark:"天河区六运五街19号"},
   {date:"2027-01-02", artist:"许杨玉琢", city:"台州", activity:"一日店长", remark:"银泰百货"},
-  {date:"2027-01-02", artist:"张语格", city:"成都", activity:"见面会", remark:"你的12:30 成都忘忧花园"},
-  {date:"2027-01-03", artist:"张昕", city:"杭州", activity:"见面会", remark:"TEAFFE HUB茶咖空间站（西湖体育馆东门2楼）"},
-  {date:"2027-01-03", artist:"颜沁", city:"杭州", activity:"见面会", remark:"winter's letter 1319house"},
+  {date:"2027-01-02", artist:"张语格", city:"成都", activity:"见面会", remark:"你的12:30 成都忘忧花园", img:"images/20270102-zhangyuge.jpg"},
+  {date:"2027-01-03", artist:"张昕", city:"杭州", activity:"见面会", remark:"TEAFFE HUB茶咖空间站（西湖体育馆东门2楼）", img:"images/20270103-zhangxin.jpg"},
+  {date:"2027-01-03", artist:"颜沁", city:"杭州", activity:"见面会", remark:"winter's letter 1319house", img:"images/20270103-yanqin.jpg"},
   {date:"2027-01-03", artist:"韩家乐 姜杉", city:"杭州", activity:"见面会", remark:"/"},
-  {date:"2027-01-03", artist:"刘增艳 王允宸", city:"杭州", activity:"一日店长", remark:"东方墨兰 杭州临平银泰店"},
-  {date:"2027-01-03", artist:"黄黎蓉", city:"广州", activity:"生日会", remark:"嘉宾：易嘉爱 赖梓惜"},
-  {date:"2027-01-03", artist:"赵粤", city:"深圳", activity:"一日店长", remark:"自然堂 深圳壹方天地"},
-  {date:"2027-01-03", artist:"邹佳佳", city:"成都", activity:"一日店长", remark:"东方墨兰 成都科华王府井店"},
-  {date:"2027-01-08", artist:"李艺彤", city:"广州", activity:"音乐剧", remark:"四大美女"},
-  {date:"2027-01-09", artist:"李艺彤", city:"广州", activity:"音乐剧", remark:"四大美女"},
+  {date:"2027-01-03", artist:"刘增艳 王允宸", city:"杭州", activity:"一日店长", remark:"东方墨兰 杭州临平银泰店", img:"images/20270103-liuzengyan.jpg"},
+  {date:"2027-01-03", artist:"黄黎蓉", city:"广州", activity:"生日会", remark:"嘉宾：易嘉爱 赖梓惜", img:"images/20270103-huanglirong.jpg"},
+  {date:"2027-01-03", artist:"赵粤", city:"深圳", activity:"一日店长", remark:"自然堂 深圳壹方天地", img:"images/20270103-zhaoyue.jpg"},
+  {date:"2027-01-03", artist:"邹佳佳", city:"成都", activity:"一日店长", remark:"东方墨兰 成都科华王府井店", img:"images/20270103-zoujiajia.jpg"},
+  {date:"2027-01-08", artist:"李艺彤", city:"广州", activity:"音乐剧", remark:"四大美女", img:"images/20270108-liyitong.jpg"},
+  {date:"2027-01-09", artist:"李艺彤", city:"广州", activity:"音乐剧", remark:"四大美女", img:"images/20270108-liyitong.jpg"},
   {date:"2027-01-09", artist:"曾艾佳", city:"广州", activity:"演出", remark:"失序尘编 嘉宾：严佼君 张南 谭舒心"},
   {date:"2027-01-10", artist:"惠煜轩", city:"广州", activity:"演出", remark:"嘉宾：钟洁玟 吴羽霏"},
   {date:"2027-01-16", artist:"王允宸", city:"上海", activity:"演出", remark:"/"},
-  {date:"2027-01-16", artist:"曾佳", city:"上海", activity:"演出", remark:"炽 新歌空间 嘉宾：星云少女:卢静 罗寒月 罗可嘉 吴羽霏 梁娇 梁乔 杨若惜 薛定谔的喵 陈俞瑾 芈歌 美谦"},
+  {date:"2027-01-16", artist:"曾佳", city:"上海", activity:"演出", remark:"炽 新歌空间 嘉宾：星云少女:卢静 罗寒月 罗可嘉 吴羽霏 梁娇 梁乔 杨若惜 薛定谔的喵 陈俞瑾 芈歌 美谦", img:"images/20270116-zengjia.jpg"},
   {date:"2027-01-16", artist:"黄黎蓉", city:"上海", activity:"地偶", remark:"新世界城飞行"},
   {date:"2027-01-16", artist:"卢静", city:"上海", activity:"见面会", remark:"徐汇区小木桥路2-1号临大连银行旁 泊未咖啡"},
-  {date:"2027-01-16", artist:"沈梦瑶", city:"杭州", activity:"演出", remark:"无界之白 Intime Moli杭州店"},
+  {date:"2027-01-16", artist:"沈梦瑶", city:"杭州", activity:"演出", remark:"无界之白 Intime Moli杭州店", img:"images/20270116-shenmengyao.jpg"},
   {date:"2027-01-16", artist:"陈韵佳", city:"重庆", activity:"演出", remark:"嘉宾：钟洁玟"},
   {date:"2027-01-17", artist:"王允宸", city:"上海", activity:"见面会", remark:"/"},
-  {date:"2027-01-22", artist:"李艺彤", city:"北京", activity:"音乐剧", remark:"四大美女"},
-  {date:"2027-01-22", artist:"许佳琪", city:"广州", activity:"演出", remark:"续假期"},
-  {date:"2027-01-23", artist:"李艺彤", city:"北京", activity:"音乐剧", remark:"四大美女"},
-  {date:"2027-01-23", artist:"郑丹妮", city:"广州", activity:"生日会", remark:"SHINING TRAP宝石陷阱"},
+  {date:"2027-01-22", artist:"李艺彤", city:"北京", activity:"音乐剧", remark:"四大美女", img:"images/20270123-liyitong.jpg"},
+  {date:"2027-01-22", artist:"许佳琪", city:"广州", activity:"演出", remark:"续假期", img:"images/20270122-xujiaqi.jpg"},
+  {date:"2027-01-23", artist:"李艺彤", city:"北京", activity:"音乐剧", remark:"四大美女", img:"images/20270123-liyitong.jpg"},
+  {date:"2027-01-23", artist:"郑丹妮", city:"广州", activity:"生日会", remark:"SHINING TRAP宝石陷阱", img:"images/20270123-zhengdanni.jpg"},
   {date:"2027-01-23", artist:"黄黎蓉", city:"上海", activity:"生日会", remark:"爱有回响 嘉宾：李伊虹"},
   {date:"2027-01-24", artist:"黄黎蓉", city:"上海", activity:"地偶", remark:"maolivehouse飞行"},
   {date:"2027-01-25", artist:"柏欣妤", city:"上海", activity:"见面会", remark:"生日见面会"},
-  {date:"2027-01-30", artist:"蒋芸", city:"上海", activity:"音乐剧", remark:"嗜血博士"},
+  {date:"2027-01-30", artist:"蒋芸", city:"上海", activity:"音乐剧", remark:"嗜血博士", img:"images/20270130-jiangyun.jpg"},
   {date:"2027-01-30", artist:"韩家乐", city:"长沙", activity:"见面会", remark:"/"},
   {date:"2027-02-27", artist:"罗可嘉", city:"广州", activity:"演出", remark:"嘉宾：钟洁玟"}
 ];
 /* ========================= 数据区结束 ========================= */
+
+eventList.forEach((e, i) => (e._i = i));
 
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -484,12 +493,19 @@ const keyOf = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2
 const todayKey = keyOf(new Date());
 const WEEK = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 const getLink = (it) => (it.link && /^https?:\/\//i.test(String(it.link).trim()) ? String(it.link).trim() : "");
+const getImg = (it) => {
+  const s = String(it.img || "").trim();
+  return /^(https?:\/\/|data:image\/|\.{0,2}\/|images\/|[^:]+?\.(jpg|jpeg|png|webp|gif)(\?.*)?$)/i.test(s) ? s : "";
+};
+/* 列表卡片只读 images/ 里的 360px 缩略图，单文件夹维护 */
+const getThumb = (it) => getImg(it);
 
-/* ---------- 选项：全部从数据自动生成（类型/城市/月份） ---------- */
+/* ---------- 选项：全部从数据自动生成（类型整体不拆分 / 城市 / 月份） ---------- */
 const actCount = new Map();
-eventList.forEach(e => String(e.activity).split(/[\/、]/).forEach(a => {
-  a = a.trim(); if (a) actCount.set(a, (actCount.get(a) || 0) + 1);
-}));
+eventList.forEach(e => {
+  const a = String(e.activity || "").trim();
+  if (a) actCount.set(a, (actCount.get(a) || 0) + 1);
+});
 const ACT_OPTIONS = [...actCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh"))
   .map(([v, c]) => ({ value: v, label: v + "（" + c + "）" }));
 
@@ -518,7 +534,6 @@ function getAreaByCity(city) {
 const NAME_SET = new Set();
 eventList.forEach(e => String(e.artist).trim().split(/\s+/).forEach(n => NAME_SET.add(n)));
 
-// 规则1：备注里「嘉宾：xxx」「助演：xxx」等关键词【后面】的名单（最常见写法）
 const GUEST_RE = /(?:嘉宾|助演|特邀|主持|合演|出演)\s*[::：]?\s*([^。;；\n]+)/g;
 eventList.forEach(e => {
   const r = String(e.remark || "");
@@ -532,8 +547,6 @@ eventList.forEach(e => {
   }
 });
 
-// 规则2：关键词/事件词【前面】的名字，如「杨媛媛年度mvp嘉宾」「刘增艳毕业公演」
-// （后面没有名单，只有名字时用这条兜底；带停用词表避免把普通词当成名字）
 const NAME_STOP = new Set(["见面会", "演出", "生日", "公演", "活动", "巡演", "舞台", "音乐剧", "主持", "特邀", "年度", "合影", "签售", "助演", "嘉宾", "一日店长", "毕业"]);
 const PRE_NAME_RES = [
   /([\u4e00-\u9fa5]{2,3})(?:年度|的|生日)?[a-zA-Z]{0,4}(?:嘉宾|助演)/g,
@@ -552,13 +565,12 @@ const NAME_RE = new RegExp("(" + [...NAME_SET].sort((a, b) => b.length - a.lengt
 
 /* ---------- 状态 ---------- */
 let booting = true;
-const state = { q: "", acts: [], cities: [], area: "", month: "", artist: "", mode: "upcoming" };
+const state = { q: "", acts: [], cities: [], area: "", month: "", artist: "", mode: "upcoming", view: "cards" };
 const collapsed = new Set();
 
 const searchInput = $("#searchInput");
 const areaSelect = $("#areaSelect");
 const monthSelect = $("#monthSelect");
-const tableBody = $("#tableBody");
 const chipsEl = $("#chips");
 const countEl = $("#countTip");
 const listBox = $("#listBox");
@@ -608,20 +620,16 @@ function matchRow(it) {
   if (state.area && getAreaByCity(it.city) !== state.area) return false;
   if (state.month && it.date.slice(5, 7) !== state.month) return false;
   if (state.cities.length && !state.cities.includes(it.city)) return false;
-  if (state.acts.length) {
-    const parts = String(it.activity).split(/[\/、]/).map(s => s.trim());
-    if (!state.acts.some(a => parts.includes(a))) return false;
-  }
+  if (state.acts.length && !state.acts.includes(String(it.activity).trim())) return false;
   if (state.artist) {
-    // 艺人字段是主角，或备注里的嘉宾/助演都算 TA 的行程
     const inArtist = String(it.artist).trim().split(/\s+/).includes(state.artist);
     const inRemark = String(it.remark || "").includes(state.artist);
     if (!inArtist && !inRemark) return false;
   }
   if (state.q) {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const hay = (it.artist + " " + it.city + " " + it.activity + " " + it.remark).toLowerCase();
-    if (!words.every(w => hay.includes(w))) return false;  // 多关键词：同时满足
+    const hay = (it.artist + " " + it.city + " " + it.activity + " " + (it.remark || "")).toLowerCase();
+    if (!words.every(w => hay.includes(w))) return false;
   }
   return true;
 }
@@ -636,14 +644,13 @@ function hl(text) {
   return t;
 }
 
-/* 备注里的名字自动变成可点击 */
 function renderRemark(text) {
   let t = hl(text);
   t = t.replace(NAME_RE, '<button class="nm rn" data-name="$1" title="只看 TA 的全部行程">$1</button>');
   return t;
 }
 
-/* ---------- 活动类型 → 彩色标签（主列表和 7 天弹窗通用） ---------- */
+/* ---------- 活动类型 → 彩色标签 ---------- */
 const ACT_STYLE = [
   ["地偶",   "#1d6fd8", "#e8f1fe"],
   ["音乐节", "#0e9488", "#e5f7f5"],
@@ -654,12 +661,22 @@ const ACT_STYLE = [
   ["演出",   "#e8590c", "#fdeee4"],
   ["驻唱",   "#c2410c", "#fdeee4"],
   ["嘉宾",   "#a16207", "#fbf3df"],
+  ["路演",   "#0b8a9d", "#e4f6f9"],
+  ["漫展",   "#7048e8", "#f1ecfd"],
   ["店长",   "#0b8a9d", "#e4f6f9"]
 ];
-function actStyle(act) {
+function actColors(act) {
   const a = String(act);
-  for (const [k, c, bg] of ACT_STYLE) if (a.includes(k)) return "color:" + c + ";background:" + bg;
-  return "color:#5b6678;background:#f1f4f9";
+  for (const [k, c, bg] of ACT_STYLE) if (a.includes(k)) return [c, bg];
+  return ["#5b6678", "#f1f4f9"];
+}
+function actStyle(act) {
+  const [c, bg] = actColors(act);
+  return "color:" + c + ";background:" + bg;
+}
+function phGradient(act) {
+  const [c] = actColors(act);
+  return "background:linear-gradient(145deg," + c + " 0%," + c + "cc 55%,#1e293b 140%)";
 }
 
 function dateLabel(key) {
@@ -668,52 +685,63 @@ function dateLabel(key) {
   const md = d.getMonth() + 1 + "/" + d.getDate();
   return sameYear ? md : d.getFullYear() + "/" + md;
 }
+function shortDate(key) {
+  const d = toDate(key);
+  return (d.getMonth() + 1) + "/" + d.getDate();
+}
 
-/* ---------- 渲染 ---------- */
-function render() {
-  const arr = eventList.filter(matchRow);
-  const pastTotal = eventList.filter(e => e.date < todayKey).length;
-
-  // 顶部条件 chip
-  const chips = [];
-  if (state.artist) chips.push({ k: "artist", t: "艺人：" + state.artist });
-  if (state.q) chips.push({ k: "q", t: "关键词：" + state.q });
-  state.acts.forEach(a => chips.push({ k: "act:" + a, t: a }));
-  state.cities.forEach(c => chips.push({ k: "city:" + c, t: c }));
-  if (state.area) chips.push({ k: "area", t: state.area });
-  if (state.month) chips.push({ k: "month", t: parseInt(state.month, 10) + " 月" });
-  chipsEl.innerHTML = chips.length
-    ? chips.map(c => '<button class="fchip" data-k="' + esc(c.k) + '">' + esc(c.t) + "<span>✕</span></button>").join("")
-      + '<button class="fchip clear" data-k="__all">清除全部条件</button>'
+/* ---------- 卡片渲染（仅加载缩略图） ---------- */
+function coverHtml(it) {
+  const img = getThumb(it);
+  const d = toDate(it.date);
+  const ph = '<div class="cover-ph" style="' + phGradient(it.activity) + '">' +
+    '<div class="ph-day">' + esc(shortDate(it.date)) + '</div>' +
+    '<div class="ph-act">' + esc(it.activity) + '</div>' +
+    '<div class="ph-city">' + esc(it.city) + '</div></div>';
+  const tag = '<span class="cover-tag">' + esc(dateLabel(it.date)) + " " + WEEK[d.getDay()] + "</span>";
+  const imgHtml = img
+    ? '<img class="cover-img" src="' + esc(img) + '" alt="' + esc(it.artist) + '" loading="lazy" decoding="async" onerror="this.remove()">'
     : "";
-  chipsEl.classList.toggle("show", chips.length > 0);
+  return '<div class="card-cover' + (img ? " has-img" : "") + '">' + imgHtml + ph + tag + "</div>";
+}
 
-  // 计数
-  const dates = [...new Set(arr.map(e => e.date))];
-  let tip = "共 <b>" + arr.length + "</b> 场活动";
-  if (dates.length) tip += "　·　" + dates.length + " 个日期";
-  if (state.mode === "upcoming" && pastTotal) tip += "　·　<a data-mode-jump='past'>另有 " + pastTotal + " 场已结束，点此查看</a>";
-  if (state.mode === "past") tip += "　·　<a data-mode-jump='upcoming'>回到即将开始</a>";
-  countEl.innerHTML = tip;
-
-  // 空状态
-  if (!arr.length) {
-    listBox.style.display = "none";
-    countEl.innerHTML = tip +
-      '<div class="empty">' + (state.mode === "upcoming"
-        ? "今天之后暂时没有已收录的行程～<br>已结束的活动可点上方「另有 N 场已结束，点此查看」"
-        : "没有符合条件的活动，换个条件试试～<br><b data-k='__reset'>点此重置全部条件</b>") + "</div>";
-    return;
-  }
-  listBox.style.display = "";
-
-  // 按日期分组
-  const groups = new Map();
-  arr.forEach(it => { if (!groups.has(it.date)) groups.set(it.date, []); groups.get(it.date).push(it); });
-  let keys = [...groups.keys()].sort();
-  if (state.mode === "past") keys = keys.reverse();
-
+function renderCards(groups, keys) {
   let html = "";
+  keys.forEach(k => {
+    const rows = groups.get(k);
+    const isToday = k === todayKey;
+    const closed = collapsed.has(k);
+    const d = toDate(k);
+    html += '<div class="day-bar' + (closed ? " collapsed" : "") + '" data-date="' + k + '">' +
+      '<span class="caret">▼</span>' +
+      '<span class="gd' + (isToday ? " today" : "") + '">' + dateLabel(k) + "</span>" +
+      '<span class="gw">' + WEEK[d.getDay()] + "</span>" +
+      (isToday ? '<span class="today-tag">今天</span>' : "") +
+      '<span class="gc">' + rows.length + " 场</span>" +
+      '<span class="hint">点击折叠 / 展开</span></div>';
+    html += '<div class="cards">';
+    rows.forEach(it => {
+      const names = String(it.artist).trim().split(/\s+/).map(n =>
+        '<button class="nm' + (state.artist === n ? " on" : "") + '" data-name="' + esc(n) + '" title="只看 ' + esc(n) + ' 的行程">' + esc(n) + "</button>"
+      ).join("");
+      const href = getLink(it);
+      const hasImg = !!getImg(it);
+      html += '<article class="card">' + coverHtml(it) +
+        '<div class="card-body">' +
+        '<div class="card-names">' + names + "</div>" +
+        '<div class="card-meta"><span class="card-city">' + hl(it.city) + "</span>" +
+        '<span class="card-act" style="' + actStyle(it.activity) + '">' + hl(it.activity) + "</span></div>" +
+        (it.remark && it.remark !== "/" ? '<div class="card-remark">' + renderRemark(it.remark) + "</div>" : "") +
+        '<div class="card-foot">' + (href ? '<a class="wb" href="' + esc(href) + '" target="_blank" rel="noopener" title="打开微博原帖">🔗 微博原帖</a>' : "") +
+        "</div></div></article>";
+    });
+    html += "</div>";
+  });
+  return html;
+}
+
+function renderTable(groups, keys) {
+  let html = '<table><thead><tr><th>艺人</th><th>城市</th><th>活动类型</th><th>备注</th></tr></thead><tbody>';
   keys.forEach(k => {
     const rows = groups.get(k);
     const isToday = k === todayKey;
@@ -725,7 +753,6 @@ function render() {
       (isToday ? '<span class="today-tag">今天</span>' : "") +
       '<span class="gc">' + rows.length + " 场</span></div></td></tr>";
     if (closed) return;
-    rows.sort((a, b) => a.city.localeCompare(b.city, "zh"));
     rows.forEach(it => {
       const names = String(it.artist).trim().split(/\s+/).map(n =>
         '<button class="nm' + (state.artist === n ? " on" : "") + '" data-name="' + esc(n) + '" title="只看 ' + esc(n) + ' 的行程">' + esc(n) + "</button>"
@@ -741,7 +768,56 @@ function render() {
         "</tr>";
     });
   });
-  tableBody.innerHTML = html;
+  return html + "</tbody></table>";
+}
+
+/* ---------- 渲染 ---------- */
+function render() {
+  const arr = eventList.filter(matchRow);
+  const pastTotal = eventList.filter(e => e.date < todayKey).length;
+  const imgTotal = eventList.filter(e => !!getImg(e)).length;
+
+  document.querySelectorAll("#viewSwitch button").forEach(b =>
+    b.classList.toggle("on", b.dataset.view === state.view));
+
+  const chips = [];
+  if (state.artist) chips.push({ k: "artist", t: "艺人：" + state.artist });
+  if (state.q) chips.push({ k: "q", t: "关键词：" + state.q });
+  state.acts.forEach(a => chips.push({ k: "act:" + a, t: a }));
+  state.cities.forEach(c => chips.push({ k: "city:" + c, t: c }));
+  if (state.area) chips.push({ k: "area", t: state.area });
+  if (state.month) chips.push({ k: "month", t: parseInt(state.month, 10) + " 月" });
+  chipsEl.innerHTML = chips.length
+    ? chips.map(c => '<button class="fchip" data-k="' + esc(c.k) + '">' + esc(c.t) + "<span>✕</span></button>").join("")
+      + '<button class="fchip clear" data-k="__all">清除全部条件</button>'
+    : "";
+  chipsEl.classList.toggle("show", chips.length > 0);
+
+  const dates = [...new Set(arr.map(e => e.date))];
+  let tip = "共 <b>" + arr.length + "</b> 场活动";
+  if (dates.length) tip += "　·　" + dates.length + " 个日期";
+  if (imgTotal) tip += "　·　已配图 " + imgTotal + " 场";
+  if (state.mode === "upcoming" && pastTotal) tip += "　·　<a data-mode-jump='past'>另有 " + pastTotal + " 场已结束，点此查看</a>";
+  if (state.mode === "past") tip += "　·　<a data-mode-jump='upcoming'>回到即将开始</a>";
+  countEl.innerHTML = tip;
+
+  if (!arr.length) {
+    listBox.style.display = "none";
+    countEl.innerHTML = tip +
+      '<div class="empty">' + (state.mode === "upcoming"
+        ? "今天之后暂时没有已收录的行程～<br>已结束的活动可点上方「另有 N 场已结束，点此查看」"
+        : "没有符合条件的活动，换个条件试试～<br><b data-k='__reset'>点此重置全部条件</b>") + "</div>";
+    return;
+  }
+  listBox.style.display = "";
+
+  const groups = new Map();
+  arr.forEach(it => { if (!groups.has(it.date)) groups.set(it.date, []); groups.get(it.date).push(it); });
+  let keys = [...groups.keys()].sort();
+  if (state.mode === "past") keys = keys.reverse();
+  keys.forEach(k => groups.get(k).sort((a, b) => a.city.localeCompare(b.city, "zh")));
+
+  listBox.innerHTML = state.view === "cards" ? renderCards(groups, keys) : renderTable(groups, keys);
 
   $("#updatedEl").textContent = "最后更新：" + LAST_UPDATED + "　·　共收录 " + eventList.length + " 场";
 }
@@ -761,7 +837,15 @@ document.addEventListener("click", e => {
   if (openDropdown) { openDropdown.classList.remove("show"); openDropdown = null; }
 });
 
-tableBody.addEventListener("click", e => {
+$("#viewSwitch").addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]");
+  if (!b) return;
+  state.view = b.dataset.view;
+  commit();
+});
+
+listBox.addEventListener("click", e => {
+  if (e.target.closest("a.wb")) return;
   const nm = e.target.closest(".nm, .rn");
   if (nm) {
     const n = nm.dataset.name;
@@ -770,7 +854,7 @@ tableBody.addEventListener("click", e => {
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-  const head = e.target.closest("tr.group-head");
+  const head = e.target.closest(".day-bar, tr.group-head");
   if (head) {
     const k = head.dataset.date;
     collapsed.has(k) ? collapsed.delete(k) : collapsed.add(k);
@@ -780,10 +864,7 @@ tableBody.addEventListener("click", e => {
 
 countEl.addEventListener("click", e => {
   const jump = e.target.closest("[data-mode-jump]");
-  if (jump) {
-    state.mode = jump.dataset.modeJump;
-    commit();
-  }
+  if (jump) { state.mode = jump.dataset.modeJump; commit(); }
   const reset = e.target.closest("[data-k='__reset']");
   if (reset) doReset();
 });
@@ -808,7 +889,6 @@ function doReset() {
   actMulti.set([]); cityMulti.set([]);
   commit();
 }
-
 $("#resetBtn").addEventListener("click", doReset);
 
 /* ---------- 筛选状态写入网址（可直接分享带筛选的链接） ---------- */
@@ -821,107 +901,13 @@ function hashOf() {
   if (state.area) p.set("area", state.area);
   if (state.month) p.set("m", state.month);
   if (state.mode !== "upcoming") p.set("t", state.mode);
+  if (state.view !== "cards") p.set("v", state.view);
   return p.toString();
 }
 function writeHash() {
   const h = hashOf();
   history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
 }
-
-/* ---------- 一周活动（按自然周固定：周一~周日，信息完整，名字可点击筛选） ---------- */
-let weekOffset = 0;
-const weekModal = $("#weekModal");
-const weekRenderBox = $("#weekRenderBox");
-
-function getMonday(d) {
-  const m = new Date(d);
-  m.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-  m.setHours(0, 0, 0, 0);
-  return m;
-}
-function buildWeekData(offset) {
-  const mon = getMonday(new Date());
-  mon.setDate(mon.getDate() + offset * 7);
-  const days = [];
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(mon);
-    d.setDate(mon.getDate() + i);
-    const key = keyOf(d);
-    days.push({
-      key,
-      title: "周" + "一二三四五六日"[i],
-      dateText: d.getMonth() + 1 + "/" + d.getDate(),
-      list: eventList.filter(e => e.date === key)
-        .sort((a, b) => a.city.localeCompare(b.city, "zh"))
-    });
-  }
-  return days;
-}
-
-function renderWeek() {
-  const data = buildWeekData(weekOffset);
-  $("#weekRange").textContent = data[0].dateText + " - " + data[6].dateText +
-    (weekOffset === 0 ? "（本周）" : weekOffset === 1 ? "（下周）" : weekOffset === -1 ? "（上周）" : "");
-  $("#weekCur").classList.toggle("cur", weekOffset === 0);
-
-  let html = "";
-  data.forEach(day => {
-    const isToday = day.key === todayKey;
-    html += '<div class="wday' + (isToday ? " today" : "") + '">' +
-      '<div class="wday-head"><span class="wt">' + day.title + '</span>' +
-      '<span class="d">' + day.dateText + '</span>' +
-      '<span class="wc">' + (day.list.length ? day.list.length + " 场" : "") + '</span></div>' +
-      '<div class="wday-body">';
-    if (!day.list.length) html += '<div class="wday-empty">暂无</div>';
-    else day.list.forEach(e => {
-      const nameBtns = String(e.artist).trim().split(/\s+/).map(n =>
-        '<button class="nm wn" data-name="' + esc(n) + '" title="只看 TA 的行程">' + esc(n) + '</button>'
-      ).join(" ");
-      const href = getLink(e);
-      const remark = e.remark && e.remark !== "/" ? '<div class="r">' + renderRemark(e.remark) + '</div>' : "";
-      const inner = '<div class="n">' + nameBtns +
-        '<span class="act-badge" style="' + actStyle(e.activity) + '">' + esc(e.activity) + '</span></div>' +
-        '<div class="p">' + esc(e.city) + '</div>' + remark;
-      html += href
-        ? '<a class="witem" href="' + esc(href) + '" target="_blank" rel="noopener" title="打开微博原帖">' + inner + '</a>'
-        : '<div class="witem">' + inner + '</div>';
-    });
-    html += '</div></div>';
-  });
-  weekRenderBox.innerHTML = html;
-}
-
-/* 弹窗里的名字也可点击：关闭弹窗并筛选该艺人 */
-weekRenderBox.addEventListener("click", ev => {
-  const nm = ev.target.closest(".nm");
-  if (!nm) return;
-  ev.preventDefault();
-  ev.stopPropagation();
-  closeWeek();
-  const n = nm.dataset.name;
-  state.artist = state.artist === n ? "" : n;
-  commit();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
-function openWeek() {
-  weekOffset = 0;
-  renderWeek();
-  weekModal.classList.add("show");
-  document.body.style.overflow = "hidden";
-}
-function closeWeek() {
-  weekModal.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
-$("#weekBtn").addEventListener("click", openWeek);
-$("#weekPrev").addEventListener("click", () => { weekOffset--; renderWeek(); });
-$("#weekNext").addEventListener("click", () => { weekOffset++; renderWeek(); });
-$("#weekCur").addEventListener("click", () => { weekOffset = 0; renderWeek(); });
-$("#weekClose").addEventListener("click", closeWeek);
-weekModal.addEventListener("click", e => { if (e.target === weekModal) closeWeek(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && weekModal.classList.contains("show")) closeWeek(); });
 
 /* ---------- 取消活动警示条（纯展示，内容来自代码常量 CANCEL_NOTICE，访客不可编辑） ---------- */
 (function renderCancelNotice(){
@@ -949,6 +935,7 @@ const cityMulti = makeMulti("cityMulti", CITY_OPTIONS, sel => { state.cities = s
   state.month = p.get("m") || "";
   const t = p.get("t");
   if (t === "all" || t === "past") state.mode = t;
+  if (p.get("v") === "table") state.view = "table";
 
   searchInput.value = state.q;
   areaSelect.value = state.area;

@@ -792,12 +792,13 @@ function renderCards(groups, keys) {
       '<span class="hint">点击折叠 / 展开</span></div>';
     html += '<div class="cards">';
     rows.forEach(it => {
-      const names = String(it.artist).trim().split(/\s+/).map(n =>
-        '<button class="nm' + (state.artist === n ? " on" : "") + '" data-name="' + esc(n) + '" title="只看 ' + esc(n) + ' 的行程">' + esc(n) + "</button>"
-      ).join("");
-      const href = getLink(it);
-      const hasImg = !!getImg(it);
-      html += '<article class="card">' + coverHtml(it) +
+  const names = String(it.artist).trim().split(/\s+/).map(n =>
+    '<button class="nm' + (state.artist === n ? " on" : "") + '" data-name="' + esc(n) + '" title="只看 ' + esc(n) + ' 的行程">' + esc(n) + "</button>"
+  ).join("");
+  const href = getLink(it);
+  const isPast = it.date < todayKey;            // 已结束的活动
+  const cover = isPast ? "" : coverHtml(it);    // 结束活动不渲染图片框
+  html += '<article class="card' + (isPast ? " past" : "") + '">' + cover +
         '<div class="card-body">' +
         '<div class="card-names">' + names + "</div>" +
         '<div class="card-meta"><span class="card-city">' + hl(it.city) + "</span>" +
@@ -868,7 +869,6 @@ function render() {
   const dates = [...new Set(arr.map(e => e.date))];
   let tip = "共 <b>" + arr.length + "</b> 场活动";
   if (dates.length) tip += "　·　" + dates.length + " 个日期";
-  if (imgTotal) tip += "　·　已配图 " + imgTotal + " 场";
   if (state.mode === "upcoming" && pastTotal) tip += "　·　<a data-mode-jump='past'>另有 " + pastTotal + " 场已结束，点此查看</a>";
   if (state.mode === "past") tip += "　·　<a data-mode-jump='upcoming'>回到即将开始</a>";
   countEl.innerHTML = tip;
